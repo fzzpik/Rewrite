@@ -2,7 +2,7 @@
 payload:
   #- DOMAIN,emby.enjoyit.eu.org
   #- DOMAIN,emby.lcloud.wiki
-  - DOMAIN-SUFFIX,younoyes.com
+  - DOMAIN,plus.younoyes.com
   - DOMAIN-SUFFIX,syemby.com
   - DOMAIN-SUFFIX,liminalnet.us
   - DOMAIN-SUFFIX,liminalnet.team
