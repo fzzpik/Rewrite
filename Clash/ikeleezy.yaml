@@ -5,20 +5,20 @@ NodeParam: &NodeParam {type: http, interval: 86400, health-check: {enable: true,
 # 锚点 - 节点订阅
 proxy-providers: 
   机场名称1:
-    url: 'https://scyydsbgw.xm-pass.one/feed/17h5q7G8F7oKW85pkw2CFBdIsiIQngAYk'
+    url: '订阅链接'
     <<: *NodeParam
     path: './proxy_providers/机场名称1.yaml'
     override:
       additional-prefix: "[优] " # 为订阅节点添加机场名称前缀
   机场名称2:
-    url: 'https://dash.pqjc.site/api/v1/pq/1b3a34c152791833fb2a7233784e1636c'
+    url: '订阅链接'
     <<: *NodeParam
     path: './proxy_providers/机场名称2.yaml'
     override:
       additional-prefix: "[低] " # 为订阅节点添加机场名称前缀
     filter: '^.*0\.(001|01|1|5).*$'
   机场名称3:
-    url: 'https://station26-cnbr512.ac2026.live/translations512/dfgg?token=1f2141bf765b754ac9f197785ffd83731'
+    url: '订阅链接'
     <<: *NodeParam
     path: './proxy_providers/机场名称3.yaml'
     override:
