@@ -5,20 +5,20 @@ NodeParam: &NodeParam {type: http, interval: 86400, health-check: {enable: true,
 # 锚点 - 节点订阅
 proxy-providers: 
   机场名称1:
-    url: '订阅链接'
+    url: 'https://scyydsbgw.xm-pass.one/feed/17h5q7G8F7oKW85pkw2CFBdIsiIQngAYk'
     <<: *NodeParam
     path: './proxy_providers/机场名称1.yaml'
     override:
       additional-prefix: "[优] " # 为订阅节点添加机场名称前缀
   机场名称2:
-    url: '订阅链接'
+    url: 'https://dash.pqjc.site/api/v1/pq/1b3a34c152791833fb2a7233784e1636c'
     <<: *NodeParam
     path: './proxy_providers/机场名称2.yaml'
     override:
       additional-prefix: "[低] " # 为订阅节点添加机场名称前缀
     filter: '^.*0\.(001|01|1|5).*$'
   机场名称3:
-    url: '订阅链接'
+    url: 'https://station26-cnbr512.ac2026.live/translations512/dfgg?token=1f2141bf765b754ac9f197785ffd83731'
     <<: *NodeParam
     path: './proxy_providers/机场名称3.yaml'
     override:
@@ -137,20 +137,20 @@ FilterGB: &FilterGB '^(?=.*(2[×x]|2\.5[×x]|3[×x]|[×x]2|[×x]2\.5|[×x]3)).*$
 FilterAll: &FilterAll '^(?!.*(?:0\.1|0\.01|0\.5|2[×x]|2\.5[×x]|3[×x]|[×x]2|[×x]2\.5|[×x]3|客户端|重置|套餐)).*$'
 FilterAlll: &FilterAlll '^(?!.*(?:客户端|重置|套餐)).*$'
 # 策略组参数锚点
-# 锚点 - 时延优选参数 [每 6 秒一次惰性健康检查，容差 20ms，时延超过 2 秒判定为失败，失败 3 次则自动触发健康检查]
-UrlTest: &UrlTest {type: url-test, interval: 6, tolerance: 20, lazy: true, url: 'http://www.gstatic.com/generate_204', disable-udp: false, timeout: 5000, max-failed-times: 3, hidden: true, include-all-providers: true}
-# 锚点 - 故障转移参数 [每 6 秒一次惰性健康检查，时延超过 2 秒判定为失败，失败 3 次则自动触发健康检查]
-FallBack: &FallBack {type: fallback, interval: 6, lazy: true, url: 'http://www.gstatic.com/generate_204', disable-udp: false, timeout: 5000, max-failed-times: 3, hidden: false, include-all-providers: true}
+# 锚点 - 时延优选参数 [每 60 秒一次惰性健康检查，容差 20ms，时延超过 2 秒判定为失败，失败 1 次则自动触发健康检查]
+UrlTest: &UrlTest {type: url-test, interval: 60, tolerance: 20, lazy: true, url: 'http://cp.cloudflare.com/generate_204', disable-udp: false, timeout: 2000, max-failed-times: 1, hidden: true, include-all-providers: true}
+# 锚点 - 故障转移参数 [每 30 秒一次惰性健康检查，时延超过 3 秒判定为失败，失败 3 次则自动触发健康检查]
+FallBack: &FallBack {type: fallback, interval: 30, lazy: true, url: 'http://www.gstatic.com/generate_204', disable-udp: false, timeout: 3000, max-failed-times: 3, hidden: false, include-all-providers: true}
 # 锚点 - 负载均衡参数 [每 6 秒一次惰性健康检查，时延超过 2 秒判定为失败，失败 3 次则自动触发健康检查]
-LoadBalance: &LoadBalance {type: load-balance, interval: 6, lazy: true, url: 'http://www.gstatic.com/generate_204', disable-udp: false, strategy: consistent-hashing, timeout: 5000, max-failed-times: 3, hidden: true, include-all-providers: true}
-# 锚点 - 规则参数 [每小时更新一次订阅规则，更新规则时使用直连策略]
-RuleProviders: &RuleProviders {type: http, behavior: classical, interval: 3600, format: yaml, proxy: DIRECT}
+LoadBalance: &LoadBalance {type: load-balance, interval: 6, lazy: true, url: 'http://www.gstatic.com/generate_204', disable-udp: false, strategy: consistent-hashing, timeout: 3000, max-failed-times: 3, hidden: true, include-all-providers: true}
+# 锚点 - 规则参数 [每12小时更新一次订阅规则，更新规则时使用直连策略]
+RuleProviders: &RuleProviders {type: http, behavior: classical, interval: 43200, format: yaml, proxy: DIRECT}
 
 
 # 策略组代理列表模板 - 预定义的代理节点优先级排序
 SelectFina: &SelectFina  {type: select, proxies: [自动选择, 日本自动, 新国自动, 美国自动, 低倍自动, 高倍手动, 全球手动, DIRECT]}
-SelectAI: &SelectAI      {type: select, proxies: [美国高倍, 日本高倍, 日本自动, 新国自动, 美国自动, 兜底后备, 全球手动]}
-SelectDB: &SelectDB      {type: select, proxies: [美国低倍, 新国低倍, 低倍自动, 新国自动, 美国自动, 兜底后备, DIRECT]}
+SelectAI: &SelectAI      {type: select, proxies: [美国高倍, 日本高倍, 日本自动, 新国自动, 美国自动, 兜底后备, 高倍手动, 全球手动]}
+SelectDB: &SelectDB      {type: select, proxies: [美国低倍, 新国低倍, 低倍自动, 低倍手动, 新国自动, 美国自动, 自动选择, 全球手动, DIRECT]}
 # 策略组
 proxy-groups: 
   
@@ -195,11 +195,7 @@ rule-providers:
     path: './rules/Proxy.yaml'
     url: 'https://kelee.one/Tool/Clash/Rule/Proxy.yaml'
 
-  Emby:
-    <<: *RuleProviders
-    path: './rules/Emby.yaml'
-    url: 'https://raw.githubusercontent.com/fzzpik/Rewrite/refs/heads/main/Rules/Clash/Emby.yaml'
-    
+  
   GlobalMedia:
     <<: *RuleProviders
     path: './rules/GlobalMedia.yaml'
@@ -228,11 +224,12 @@ rule-providers:
 
 # 规则指向
 rules:
+  - DOMAIN,plus.younoyes.com, 国际媒体
+  - DOMAIN-SUFFIX,younoyes.com,DIRECT
   - DOMAIN-SUFFIX, yusen6.ccwu.cc, DIRECT
   - RULE-SET, LAN, DIRECT
   - RULE-SET, Direct, DIRECT
   
-  - RULE-SET, Emby, 国际媒体
   - RULE-SET, GlobalMedia, 国际媒体
   - RULE-SET, AI, 人工智能
   
