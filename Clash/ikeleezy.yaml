@@ -143,8 +143,7 @@ UrlTest: &UrlTest {type: url-test, interval: 60, tolerance: 20, lazy: true, url:
 FallBack: &FallBack {type: fallback, interval: 30, lazy: true, url: 'http://www.gstatic.com/generate_204', disable-udp: false, timeout: 3000, max-failed-times: 3, hidden: false, include-all-providers: true}
 # 锚点 - 负载均衡参数 [每 6 秒一次惰性健康检查，时延超过 2 秒判定为失败，失败 3 次则自动触发健康检查]
 LoadBalance: &LoadBalance {type: load-balance, interval: 6, lazy: true, url: 'http://www.gstatic.com/generate_204', disable-udp: false, strategy: consistent-hashing, timeout: 3000, max-failed-times: 3, hidden: true, include-all-providers: true}
-# 锚点 - 规则参数 [每12小时更新一次订阅规则，更新规则时使用直连策略]
-RuleProviders: &RuleProviders {type: http, behavior: classical, interval: 43200, format: yaml, proxy: DIRECT}
+
 
 
 # 策略组代理列表模板 - 预定义的代理节点优先级排序
@@ -155,7 +154,6 @@ SelectAD: &SelectAD      {type: select, proxies: [REJECT, DIRECT]}
 # 策略组
 proxy-groups: 
   
-  
   - {name: 兜底后备, <<: *SelectFina, icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Final.png}
   - {name: 人工智能, <<: *SelectAI, icon: https://raw.githubusercontent.com/fmz200/wool_scripts/main/icons/apps/ChatGPT6.png}
   - {name: 国际媒体, <<: *SelectDB, icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Streaming.png}
@@ -164,7 +162,7 @@ proxy-groups:
   - {name: 全球手动, type: select, include-all: true, filter: *FilterAll, icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/China.png}
   - {name: 低倍手动, type: select, include-all: true, filter: *FilterDB, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/x0.1.png}
   - {name: 高倍手动, type: select, include-all: true, filter: *FilterGB, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/x2.0.png}
-  - {name: 广告拦截, type: select, include-all: true, filter: *FilterAD, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Advertising.png}
+  - {name: 广告拦截, <<: *SelectAD, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/Advertising.png}
   
 
 
@@ -179,7 +177,10 @@ proxy-groups:
   - {name: 美国低倍, <<: *UrlTest,     filter: *FilterUSDB, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/x0.1.png}
   - {name: 新国低倍, <<: *UrlTest,     filter: *FilterSGDB, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/x0.1.png}
   - {name: 低倍自动, <<: *UrlTest,     filter: *FilterDB, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/x0.1.png}
-  
+
+# 锚点 - 规则参数 [每12小时更新一次订阅规则，更新规则时使用直连策略]
+RuleProviders: &RuleProviders {type: http, behavior: classical, interval: 43200, format: yaml, proxy: DIRECT}
+
 # 订阅规则
 rule-providers:
   LAN:
