@@ -221,7 +221,7 @@ rule-providers:
 
 # 规则指向
 rules:
-  - DOMAIN,javhd.com, 国际媒体
+  - DOMAIN-SUFFIX,javhd.com, 国际媒体
 
   - DOMAIN,plus.younoyes.com, 国际媒体
   - DOMAIN-SUFFIX,younoyes.com,DIRECT
