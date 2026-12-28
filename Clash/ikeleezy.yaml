@@ -150,7 +150,7 @@ LoadBalance: &LoadBalance {type: load-balance, interval: 6, lazy: true, url: 'ht
 SelectFina: &SelectFina  {type: select, proxies: [自动选择, 日本自动, 新国自动, 美国自动, 低倍自动, 高倍手动, 全球手动, DIRECT]}
 SelectAI: &SelectAI      {type: select, proxies: [美国高倍, 日本高倍, 日本自动, 新国自动, 美国自动, 兜底后备, 高倍手动, 全球手动]}
 SelectDB: &SelectDB      {type: select, proxies: [美国低倍, 新国低倍, 低倍自动, 低倍手动, 新国自动, 美国自动, 自动选择, 全球手动, DIRECT]}
-SelectAD: &SelectAD      {type: select, proxies: [REJECT, DIRECT]}
+SelectAD: &SelectAD      {type: select, proxies: [REJECT, DIRECT, 兜底后备]}
 # 策略组
 proxy-groups: 
   
@@ -171,8 +171,8 @@ proxy-groups:
   - {name: 美国自动, <<: *UrlTest,     filter: *FilterUS, icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/US.png}
   - {name: 自动选择, <<: *UrlTest,     filter: *FilterAll, icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png}
   
-  - {name: 美国高倍, <<: *UrlTest,     filter: *FilterUSGB, icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/China.png}
-  - {name: 日本高倍, <<: *UrlTest,     filter: *FilterJPGB, icon: https://raw.githubusercontent.com/Orz-3/mini/master/Color/China.png}
+  - {name: 美国高倍, <<: *UrlTest,     filter: *FilterUSGB, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/x2.0.png}
+  - {name: 日本高倍, <<: *UrlTest,     filter: *FilterJPGB, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/x2.0.png}
   
   - {name: 美国低倍, <<: *UrlTest,     filter: *FilterUSDB, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/x0.1.png}
   - {name: 新国低倍, <<: *UrlTest,     filter: *FilterSGDB, icon: https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/mini/x0.1.png}
@@ -221,13 +221,15 @@ rule-providers:
 
 # 规则指向
 rules:
+  - DOMAIN,javhd.com, 国际媒体
+
   - DOMAIN,plus.younoyes.com, 国际媒体
   - DOMAIN-SUFFIX,younoyes.com,DIRECT
   - DOMAIN-SUFFIX, yusen6.ccwu.cc, DIRECT
+
   - RULE-SET, LAN, DIRECT
   - RULE-SET, Direct, DIRECT
   
-
   - RULE-SET, Advertising, 广告拦截
 
   - RULE-SET, China, DIRECT
